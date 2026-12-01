@@ -12,7 +12,7 @@ export const navItems: NavItem[] = [
   {
     displayName: 'Tableau de Bord',
     iconName: 'layout-dashboard',
-    route: '/dashboard',
+    route: '/tableauBord',
   },
 
 

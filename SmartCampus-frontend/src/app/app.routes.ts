@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { BlankComponent } from './layouts/blank/blank.component';
 import { FullComponent } from './layouts/full/full.component';
 import { StudentListComponent } from './components/student-list/student-list.component';
+import { DashboardComponent } from './pages/ui-components/dashboard/dashboard.component';
 
 
 export const routes: Routes = [
@@ -16,8 +17,12 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: '/dashboard',
+        redirectTo: '/tableauBord',
         pathMatch: 'full',
+      },
+      {
+        path: 'tableauBord',
+        component: DashboardComponent,
       },
       {
         path: 'dashboard',

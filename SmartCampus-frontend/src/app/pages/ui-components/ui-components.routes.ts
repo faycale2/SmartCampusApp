@@ -32,6 +32,7 @@ import {NotesComponent} from "./notes/notes.component";
 import {NotesForProfComponent} from "./notes-for-prof/notes-for-prof.component";
 import {NoteForAdminComponent} from "./note-for-admin/note-for-admin.component";
 import {NoteForStudentComponent} from "./note-for-student/note-for-student.component";
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 
 
@@ -113,6 +114,11 @@ export const UiComponentsRoutes: Routes = [
       {
         path: 'departments',
         component: DepartmentsComponent,
+
+      },
+       {
+        path: 'tableauBord',
+        component: DashboardComponent,
 
       },
       {
