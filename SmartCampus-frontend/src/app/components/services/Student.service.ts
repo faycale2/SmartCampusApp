@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 // src/app/services/user.service.ts
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
@@ -11,10 +12,10 @@ import {StudentWithNotes} from "../../models/StudentWithNotes.model";
 
 @Injectable({ providedIn: 'root' })
 export class StudentService extends GenericService<Student, number> {
-    private backendUrl = 'http://localhost:8090/api/student';
+    private backendUrl = environment.apiUrl + '/api/student';
 
     constructor(http: HttpClient) {
-      super(http, 'http://localhost:8090/api/student');
+      super(http, environment.apiUrl + '/api/student');
     }
 
   getStudentsByModule(moduleId: number): Observable<Student[]> {
@@ -22,7 +23,7 @@ export class StudentService extends GenericService<Student, number> {
   }
 
   getStudentsByYearAndMajor(year: string, majorId: number, niveau: string): Observable<Student[]> {
-    return this.http.get<Student[]>(`http://localhost:8090/api/student/by-year-major-niveau`, {
+    return this.http.get<Student[]>(environment.apiUrl + `/api/student/by-year-major-niveau`, {
       params: { year, majorId: majorId.toString(), niveau }
     });
   }

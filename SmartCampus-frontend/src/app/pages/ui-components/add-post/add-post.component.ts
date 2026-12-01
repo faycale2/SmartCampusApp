@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
@@ -40,7 +41,7 @@ export class AddPostComponent {
   form: FormGroup;
   selectedFile: File | null = null;
   posts: Post[] = [];
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
 
   constructor(private fb: FormBuilder, private http: HttpClient, private router: Router) {
     this.form = this.fb.group({

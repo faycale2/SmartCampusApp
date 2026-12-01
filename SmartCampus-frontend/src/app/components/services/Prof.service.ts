@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 // src/app/services/user.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -8,10 +9,10 @@ import {Prof} from "../../models/Prof.model";
 
 @Injectable({ providedIn: 'root' })
 export class ProfService extends GenericService<Prof, number> {
-    private backendUrl = 'http://localhost:8090/api/prof';
+    private backendUrl = environment.apiUrl + '/api/prof';
 
     constructor(http: HttpClient) {
-      super(http, 'http://localhost:8090/api/prof');
+      super(http, environment.apiUrl + '/api/prof');
     }
 
 

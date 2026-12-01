@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 // src/app/services/user.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -11,7 +12,7 @@ export class DepartementService extends GenericService<Departement, number> {
 
 
     constructor(http: HttpClient) {
-      super(http, 'http://localhost:8090/api/departments');
+      super(http, environment.apiUrl + '/api/departments');
     }
 
   }

@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import { MajorService } from 'src/app/components/services/major.service';
 import { GenericCrudComponent } from '../generic-crud-component/generic-crud-component.component';
@@ -36,7 +37,7 @@ import { MatSelectModule } from '@angular/material/select';
   styleUrl: './major-managmaent.component.scss'
 })
 export class MajorManagmaentComponent extends GenericCrudComponent<Major> {
-  backendUrl = 'http://localhost:8090';  // définis ici l'url backend
+  backendUrl = environment.apiUrl + '';  // définis ici l'url backend
   displayedColumns: string[] = ['id', 'name', 'contenu', 'actions'];
   constructor(protected override service: MajorService) {
     super(service);

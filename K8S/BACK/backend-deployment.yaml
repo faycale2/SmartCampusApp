@@ -1,28 +1,54 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: backend
+  name: smartcampus
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
-      app: backend
+      app: smartcampus
   template:
     metadata:
       labels:
-        app: backend
+        app: smartcampus
     spec:
       containers:
-        - name: backend
-          image: lahcenjf/backend:latest
+        - name: smartcampus
+          image: lahcenjf/smartcampus-backend:v4
           ports:
             - containerPort: 8090
           env:
+            - name: MYSQL_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: mysql-host
+            - name: MYSQL_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: mysql-db
             - name: SPRING_DATASOURCE_URL
-              value: jdbc:mysql://mysql:3306/products-management?useSSL=false&allowPublicKeyRetrieval=true
+              value: "jdbc:mysql://$(MYSQL_HOST):3306/smartCampus?useSSL=false&allowPublicKeyRetrieval=true"
             - name: SPRING_DATASOURCE_USERNAME
-              value: root
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: username
             - name: SPRING_DATASOURCE_PASSWORD
-              value: root
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
             - name: SPRING_JPA_HIBERNATE_DDL_AUTO
-              value: update
+              value: "update"
+          readinessProbe:
+            tcpSocket:
+              port: 8090
+            initialDelaySeconds: 40
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 8090
+            initialDelaySeconds: 80
+            periodSeconds: 10

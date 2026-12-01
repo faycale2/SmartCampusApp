@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
@@ -96,7 +97,7 @@ export class AddStudentComponent implements OnInit {
       role: 'STUDENT'
     };
 
-    this.http.post('http://localhost:8090/api/student', student).subscribe({
+    this.http.post(environment.apiUrl + '/api/student', student).subscribe({
       next: () => {
         Swal.fire({
           icon: 'success',
@@ -169,7 +170,7 @@ export class AddStudentComponent implements OnInit {
 
     // Start progress polling
     this.importProgressInterval = setInterval(() => {
-      this.http.get('http://localhost:8090/api/student/import-progress').subscribe({
+      this.http.get(environment.apiUrl + '/api/student/import-progress').subscribe({
         next: (res: any) => {
           this.importProgress = res.progress || 0;
           this.importTotal = res.total || 0;
@@ -180,7 +181,7 @@ export class AddStudentComponent implements OnInit {
       });
     }, 500);
 
-    this.http.post('http://localhost:8090/api/student/import-excel', formData).subscribe({
+    this.http.post(environment.apiUrl + '/api/student/import-excel', formData).subscribe({
       next: (res: any) => {
         this.isImporting = false;
         clearInterval(this.importProgressInterval);

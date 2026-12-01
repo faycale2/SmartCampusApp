@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
@@ -39,7 +40,7 @@ export class DepartmentsManagmentComponent implements OnInit {
   selectedFile: File | null = null;
   posts: Departement[] = [];
   professors: any[] = [];
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
 
   constructor(
     private fb: FormBuilder,

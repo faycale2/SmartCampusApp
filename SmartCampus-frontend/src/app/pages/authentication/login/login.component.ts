@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 // src/app/pages/login/login.component.ts
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -43,7 +44,7 @@ export class LoginComponent {
 
   submit() {
     if (this.form.valid) {
-      this.http.post<any>('http://localhost:8090/auth/login', this.form.value).subscribe({
+      this.http.post<any>(environment.apiUrl + '/auth/login', this.form.value).subscribe({
         next: (res) => {
           if (res.user && res.user.firstName && res.user.lastName) {
             this.authService.setUser(res.user, res.token); // update auth service

@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import { MajorService } from 'src/app/components/services/major.service';
 import { Major } from 'src/app/models/major.model';
@@ -31,7 +32,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 })
 export class DepartementDetailsComponent {
   majors: Major[] = [];
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
 
   constructor(
     private route: ActivatedRoute,

@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { GenericService } from './generic.service';
@@ -11,28 +12,28 @@ import {Absence} from "../../models/Absence.model";
 })
 export class AbsenceService extends GenericService<Absence, number> {
   constructor(http: HttpClient) {
-    super(http, 'http://localhost:8090/api/absences'); // adapte à ton backend
+    super(http, environment.apiUrl + '/api/absences'); // adapte à ton backend
 
   }
 
-  private baseUrle = 'http://localhost:8090/api/absences';
-  private apiUrl = 'http://localhost:8090/api/absences/my';
+  private baseUrle = environment.apiUrl + '/api/absences';
+  private apiUrl = environment.apiUrl + '/api/absences/my';
 
   saveMultiple(absences: any[]): Observable<void> {
     return this.http.post<void>(`${this.baseUrle}/save-multiple`, absences);
   }
 
   getAbsencesByEtudiantId(etudiantId: number | null) {
-    return this.http.get<any[]>(`http://localhost:8090/api/absences/etudiant/${etudiantId}`);
+    return this.http.get<any[]>(environment.apiUrl + `/api/absences/etudiant/${etudiantId}`);
   }
   getAbsencesByProfessor(profId: number): Observable<Absence[]> {
     return this.http.get<Absence[]>(`${this.baseUrle}/by-professor/${profId}`);
   }
   updateAbsence(absence: any) {
-    return this.http.put(`http://localhost:8090/api/absences/${absence.id}`, absence);
+    return this.http.put(environment.apiUrl + `/api/absences/${absence.id}`, absence);
   }
 
   deleteAbsence(id: number) {
-    return this.http.delete(`http://localhost:8090/api/absences/${id}`);
+    return this.http.delete(environment.apiUrl + `/api/absences/${id}`);
   }
 }

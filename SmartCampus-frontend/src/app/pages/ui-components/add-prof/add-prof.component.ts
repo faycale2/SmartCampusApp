@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
 import {HttpClient} from "@angular/common/http";
@@ -55,7 +56,7 @@ export class AddProfComponent implements OnInit {
       ...this.form.getRawValue(),
     };
 
-    this.http.post('http://localhost:8090/api/prof', formValue).subscribe({
+    this.http.post(environment.apiUrl + '/api/prof', formValue).subscribe({
       next: () => {
         Swal.fire({
           icon: 'success',

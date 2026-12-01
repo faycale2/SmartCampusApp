@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
 import {MaterialModule} from "../../../material.module";
@@ -23,7 +24,7 @@ export class ForgetPasswordComponent {
   });
 
   submit() {
-    this.http.post('http://localhost:8090/auth/forgot-password', this.form.value, { responseType: 'text' }).subscribe({
+    this.http.post(environment.apiUrl + '/auth/forgot-password', this.form.value, { responseType: 'text' }).subscribe({
       next: () => alert('Check your email for reset link'),
       error: () => alert('Error sending reset email')
     });
