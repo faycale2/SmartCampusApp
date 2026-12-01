@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import { GenericService } from './generic.service';
@@ -10,9 +11,9 @@ import {studentsCount} from "../../models/pap.model";
   providedIn: 'root'
 })
 export class MajorService extends GenericService<Major, number> {
-  private baseUrle = 'http://localhost:8090/api/majors';
+  private baseUrle = environment.apiUrl + '/api/majors';
   constructor(http: HttpClient) {
-    super(http, 'http://localhost:8090/api/majors'); // adapte à ton backend
+    super(http, environment.apiUrl + '/api/majors'); // adapte à ton backend
   }
   createMajorWithPdf(
     name: string,
@@ -28,7 +29,7 @@ export class MajorService extends GenericService<Major, number> {
     formData.append('chefId', chefId.toString()); // ✅ include chefId
     formData.append('file', file);
 
-    return this.http.post<Major>('http://localhost:8090/api/majors/upload', formData);
+    return this.http.post<Major>(environment.apiUrl + '/api/majors/upload', formData);
   }
 
 
@@ -60,7 +61,7 @@ export class MajorService extends GenericService<Major, number> {
   }
   // Download PDF
   downloadPdf(id: number): void {
-    this.http.get(`http://localhost:8090/api/majors/download/${id}`, {
+    this.http.get(environment.apiUrl + `/api/majors/download/${id}`, {
       responseType: 'blob'
     }).subscribe(blob => {
       const url = window.URL.createObjectURL(blob);

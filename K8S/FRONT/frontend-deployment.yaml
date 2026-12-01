@@ -1,22 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: frontend
+  name: smartcampus-frontend
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: frontend
+      app: smartcampus-frontend
   template:
     metadata:
       labels:
-        app: frontend
+        app: smartcampus-frontend
     spec:
       containers:
-        - name: frontend
-          image: lahcenjf/front
+        - name: smartcampus-frontend
+          image: lahcenjf/smartcampus-frontend:v1
           ports:
             - containerPort: 80
           env:
             - name: BACKEND_URL
-              value: http://backend:8090
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: backend-url

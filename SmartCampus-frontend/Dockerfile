@@ -5,13 +5,13 @@ FROM node:22-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm install -g @angular/cli
-RUN npm install
+RUN npm install --legacy-peer-deps
 COPY . .
 RUN npm run build -- --configuration production
 
 # Stage 2: Serve Angular avec Nginx
 FROM nginx:alpine
-COPY --from=build /app/dist/gestion-product-front/browser /usr/share/nginx/html
+COPY --from=build /app/dist/Modernize /usr/share/nginx/html
 
 # ⚠️ On force le remplacement du default.conf
 RUN rm /etc/nginx/conf.d/default.conf

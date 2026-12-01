@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
@@ -42,7 +43,7 @@ export class AddMajorComponent implements OnInit {
   majors: Major[] = [];
   departements: Departement[] = [];
   professors: any[] = [];
-  backendUrl = 'http://localhost:8090/api/majors';
+  backendUrl = environment.apiUrl + '/api/majors';
 
   constructor(
     private fb: FormBuilder,
@@ -75,7 +76,7 @@ export class AddMajorComponent implements OnInit {
     });
   }
   loadDepartements(): void {
-    this.http.get<Departement[]>('http://localhost:8090/api/departments')
+    this.http.get<Departement[]>(environment.apiUrl + '/api/departments')
       .subscribe({
         next: data => this.departements = data,
         error: err => console.error('Erreur chargement départements:', err)

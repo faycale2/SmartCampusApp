@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
@@ -42,7 +43,7 @@ export class DashboardComponent implements OnInit {
   recentActivities: any[] = [];
   topDepartements: any[] = [];
 
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
 
   constructor(private http: HttpClient) {}
 

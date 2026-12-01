@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 // announces-detaille.component.ts
 
 import { Component, OnInit } from '@angular/core';
@@ -33,7 +34,7 @@ import { AuthService } from "../../../components/services/auth.service";
   ],
 })
 export class AnonceCrudComponent extends GenericCrudComponent<Anounce> implements OnInit {
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
 
   constructor(
     protected override service: AnounceService,

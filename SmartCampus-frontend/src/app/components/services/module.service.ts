@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -11,12 +12,12 @@ import {Major} from "../../models/major.model";
   providedIn: 'root'
 })
 export class ModuleService  extends GenericService<Major, number> {
-  private baseUrle = 'http://localhost:8090/api/modules';
+  private baseUrle = environment.apiUrl + '/api/modules';
   constructor(http: HttpClient) {
-    super(http, 'http://localhost:8090/api/modules'); // adapte à ton backend
+    super(http, environment.apiUrl + '/api/modules'); // adapte à ton backend
   }
 
-  private backendUrl = 'http://localhost:8090/api/modules'; // adjust if needed
+  private backendUrl = environment.apiUrl + '/api/modules'; // adjust if needed
 
   getModuleById(id: number): Observable<any> {
     return this.http.get<any>(`${this.backendUrl}/${id}`);
@@ -32,7 +33,7 @@ export class ModuleService  extends GenericService<Major, number> {
     return this.http.get<Module[]>(`${this.backendUrl}/majors/${majorId}/modules`);
   }
   getAllProfessors(): Observable<User[]> {
-    return this.http.get<User[]>(`http://localhost:8090/api/users/professors`);
+    return this.http.get<User[]>(environment.apiUrl + `/api/users/professors`);
   }
   // (optional) Get all modules by role = PROFESSOR
   getAllModulesByProfessors(): Observable<Module[]> {

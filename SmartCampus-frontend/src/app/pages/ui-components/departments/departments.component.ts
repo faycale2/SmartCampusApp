@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import { DepartementService } from 'src/app/components/services/departement.service';
 import { Departement } from 'src/app/models/departement.model';
@@ -33,7 +34,7 @@ import {AuthService} from "../../../components/services/auth.service";
   styleUrl: './departments.component.scss'
 })
 export class DepartmentsComponent extends GenericCrudComponent<Departement> {
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
 
   constructor(
     protected override service: DepartementService,

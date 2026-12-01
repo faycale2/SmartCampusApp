@@ -30,7 +30,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/majors")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "*")
 
 public class MajorController extends GenericController<MajorDto, Long> {
     private final String uploadDir = "uploads/pdfs/";

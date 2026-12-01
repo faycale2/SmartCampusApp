@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import { GenericCrudComponent } from '../generic-crud-component/generic-crud-component.component';
 import { Major } from 'src/app/models/major.model';
@@ -32,7 +33,7 @@ import {ProfService} from "../../../components/services/Prof.service";
     ],
 })
 export class MajorsComponent extends GenericCrudComponent<Major> {
-  backendUrl = 'http://localhost:8090'; // Backend URL
+  backendUrl = environment.apiUrl + ''; // Backend URL
 
   constructor(
     protected override service: MajorService,

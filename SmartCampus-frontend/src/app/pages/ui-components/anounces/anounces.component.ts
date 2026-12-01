@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -30,7 +31,7 @@ import { AuthService } from "../../../components/services/auth.service";
   styleUrls: ['./anounces.component.scss'],
 })
 export class AnouncesComponent extends GenericCrudComponent<Anounce> {
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
 
   allItems: Anounce[] = [];
   actualites: Anounce[] = [];

@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import {ActivatedRoute, Router, RouterModule} from '@angular/router';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -57,7 +58,7 @@ export class ResetPasswordComponent implements OnInit {
       token: this.token
     };
 
-    this.http.post('http://localhost:8090/auth/reset-password', resetData, { responseType: 'text' })
+    this.http.post(environment.apiUrl + '/auth/reset-password', resetData, { responseType: 'text' })
       .subscribe({
         next: (response) => {
           alert('Your password has been reset successfully.');

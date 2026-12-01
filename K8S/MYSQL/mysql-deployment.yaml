@@ -4,6 +4,8 @@ metadata:
   name: mysql
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: mysql
@@ -19,13 +21,20 @@ spec:
             - containerPort: 3306
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: root
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
             - name: MYSQL_DATABASE
-              value: products-management
-            - name: MYSQL_USER
-              value: appuser
-            - name: MYSQL_PASSWORD
-              value: apppass
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: mysql-db
+          readinessProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 20
+            periodSeconds: 5
           volumeMounts:
             - name: mysql-storage
               mountPath: /var/lib/mysql

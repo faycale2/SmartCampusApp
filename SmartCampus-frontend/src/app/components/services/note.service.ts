@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import { GenericService } from './generic.service';
@@ -11,9 +12,9 @@ import {Module} from "../../models/Module.model";
   providedIn: 'root'
 })
 export class NotesService extends GenericService<Note, number> {
-  private baseUrle = 'http://localhost:8090/api/notes';
+  private baseUrle = environment.apiUrl + '/api/notes';
   constructor(http: HttpClient) {
-    super(http, 'http://localhost:8090/api/notes'); // adapte à ton backend
+    super(http, environment.apiUrl + '/api/notes'); // adapte à ton backend
   }
   getNotesByModule(moduleId: number): Observable<Note[]> {
     return this.http.get<Note[]>(`${this.baseUrle}/module/${moduleId}`);

@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { Component } from '@angular/core';
@@ -32,7 +33,7 @@ import {Subscription} from "rxjs";
     templateUrl: './topstrip.component.html',
 })
 export class AppTopstripComponent extends GenericCrudComponent<Major> {
-  backendUrl = 'http://localhost:8090';
+  backendUrl = environment.apiUrl + '';
   // définis ici l'url backend
   navigateToMajor(item: any): void {
     this.router.navigate(['/ui-components/majors', item.id]);
