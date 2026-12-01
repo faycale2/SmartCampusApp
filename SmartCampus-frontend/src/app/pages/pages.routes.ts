@@ -16,12 +16,12 @@ export const PagesRoutes: Routes = [
     },
   },
   {
-    path: 'dashboard',
+    path: 'tableauBord',
     component: DashboardComponent,
     data: {
-      title: 'Dashboard',
+      title: 'Tableau de bord',
       urls: [
-        { title: 'Dashboard', url: 'dashboard' },
+        { title: 'Tableau de bord', url: 'tableauBord' },
       ],
     },
   },

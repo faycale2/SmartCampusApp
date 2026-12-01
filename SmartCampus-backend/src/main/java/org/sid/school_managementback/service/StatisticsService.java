@@ -1,11 +1,13 @@
 package org.sid.school_managementback.service;
 
 import jakarta.transaction.Transactional;
+import org.sid.school_managementback.DTO.MajorStudentCountDTO;
 import org.sid.school_managementback.Repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -52,6 +54,10 @@ public class StatisticsService {
         stats.put("majors", majorCount);
 
         return stats;
+    }
+
+    public List<MajorStudentCountDTO> getStudentsByMajor() {
+        return majorRepository.countStudentsByMajorAndYear(null);
     }
 
     private long getPreviousYearTotal() {
