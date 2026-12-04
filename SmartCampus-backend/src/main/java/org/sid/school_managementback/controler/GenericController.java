@@ -40,3 +40,4 @@ public abstract class GenericController<D, ID> {
         return ResponseEntity.noContent().build();
     }
 }
+// SC-94: GenericController / GenericService / GenericMapper base classes
