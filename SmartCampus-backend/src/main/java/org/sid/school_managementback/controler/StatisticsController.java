@@ -31,4 +31,4 @@ public class StatisticsController {
         List<MajorStudentCountDTO> data = statisticsService.getStudentsByMajor();
         return ResponseEntity.ok(data);
     }
-}
+}// SC-95: GET /api/statistics/users endpoint
