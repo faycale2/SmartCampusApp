@@ -52,8 +52,24 @@ export class AnouncesComponent extends GenericCrudComponent<Anounce> {
   override loadItems(): void {
     this.service.getAll().subscribe(data => {
       this.allItems = data;
-      this.actualites = data.filter(item => item.type === 'ACTUALITE').slice(0, 6);
-      this.evenements = data.filter(item => item.type === 'EVENEMENT').slice(0, 6);
+      this.actualites = this.sortByPinned(data.filter(item => item.type === 'ACTUALITE')).slice(0, 6);
+      this.evenements = this.sortByPinned(data.filter(item => item.type === 'EVENEMENT')).slice(0, 6);
+    });
+  }
+
+  private sortByPinned(items: Anounce[]): Anounce[] {
+    return [...items].sort((a, b) => (b.pinned === a.pinned ? 0 : b.pinned ? 1 : -1));
+  }
+
+  togglePin(item: Anounce): void {
+    const newPinned = !item.pinned;
+    this.service.http.patch(`${this.backendUrl}/api/posts/${item.id}/pin`, {}).subscribe({
+      next: () => {
+        item.pinned = newPinned;
+        // Re-sort
+        this.actualites = this.sortByPinned(this.actualites);
+        this.evenements = this.sortByPinned(this.evenements);
+      }
     });
   }
 

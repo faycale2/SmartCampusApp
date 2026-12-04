@@ -49,4 +49,12 @@ public class PostController extends GenericController<PostDto, Long> {
         PostDto savedPost = postService.save(postDto);
         return ResponseEntity.ok(savedPost);
     }
+
+    @PatchMapping("/{id}/pin")
+    public ResponseEntity<PostDto> togglePin(@PathVariable Long id) {
+        PostDto post = postService.findById(id);
+        post.setPinned(!post.isPinned());
+        return ResponseEntity.ok(postService.update(id, post));
+    }
 }// SC-93: CRUD endpoints for posts (/api/posts)
+// SC-20: Toggle pinned status for announcements

@@ -29,6 +29,8 @@ public class Post  extends BaseEntity{
 
     private LocalDateTime dateCreation;
 
+    private boolean pinned = false;
+
 
     @PrePersist
     public void onCreate() {

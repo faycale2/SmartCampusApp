@@ -5,5 +5,6 @@ export interface Anounce {
     contenu: string;
     imageUrl?: string;
     dateCreation?: Date;
+    pinned?: boolean;
 
   }
