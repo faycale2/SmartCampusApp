@@ -19,3 +19,4 @@ public class EmailService {
         mailSender.send(message);
     }
 }
+// SC-96: EmailService with Spring Mail / SMTP
