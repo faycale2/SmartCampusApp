@@ -103,4 +103,4 @@ export class AnouncesComponent extends GenericCrudComponent<Anounce> {
   isFilterActive(filter: string): boolean {
     return this.currentFilter === filter;
   }
-}
+}// SC-105: Posts page, add-post, announcements list & detail
