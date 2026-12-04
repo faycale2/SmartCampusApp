@@ -49,4 +49,4 @@ public class PostController extends GenericController<PostDto, Long> {
         PostDto savedPost = postService.save(postDto);
         return ResponseEntity.ok(savedPost);
     }
-}
+}// SC-93: CRUD endpoints for posts (/api/posts)
