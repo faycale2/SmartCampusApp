@@ -294,3 +294,7 @@ export class DashboardComponent implements OnInit {
     return labels[role] || role;
   }
 }
+<<<<<<< HEAD
+=======
+// SC-104: Dashboard with ApexCharts (donut + bar charts)
+>>>>>>> 43a746ce87549b5f599365482167ce75df30e4bb
